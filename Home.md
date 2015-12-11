@@ -16,7 +16,7 @@ Mysql的数据抓取比较简单
  1. 开启Mysql的binlog日志，设置日志名称，这个名称是后面需要用到的，默认mysql-bin，注意，binlog日志默认是不开启的，开启后需要重启mysql服务
  1. 设置binlog日志格式为ROW，默认是STATEMENT。binlog_format  = ROW ，只有ROW模式才会记录受影响的行数，Databus默认只获取影响行数的事件
  1. 配置数据源(relay)，如下:
-```
+ ```
 {
     "name" : "boss",
     "id"  : 1,
@@ -32,9 +32,9 @@ Mysql的数据抓取比较简单
          }
     ]
 }
-```
-  uri的格式为：mysql://用户%2F密码@host:port/serverID/binlog文件名称
-  另外需要注意sources里对应数据源的uri，必需带上数据库名称，格式为 db.table 
+# uri的格式为：mysql://用户%2F密码@host:port/serverID/binlog文件名称
+# 另外需要注意sources里对应数据源的uri，必需带上数据库名称，格式为 db.table 
+ ```
  1. 准备relay的数据表序列化描述文件，放置在relay的schemas_registry目录，一个文件代表一个数据库表的序列化描述
  1. 对于Mysql的数据抓取，很多数据类型在Avro序列化时会被转换为string
 
