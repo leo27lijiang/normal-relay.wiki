@@ -40,7 +40,7 @@ Mysql的数据抓取比较简单
 
 ## Oracle数据抓取
 抓取Oracle数据是通过给源表添加一个触发器，在新增和修改的时候记录SCN号作为查询的依据，通过relay定期的查询获取变化的数据。删除和查询不受影响。
- *. 创建databus表空间、用户、赋权限
+ * 创建databus表空间、用户、赋权限
 ```
 -- 创建databus表空间，databus用户，并给databus付权限(参见createUser.sql)，注意需要指定datafile，如果表空间名字修改了，则需要修改tablespace文件
 drop tablespace TBS_DATABUS including contents;
